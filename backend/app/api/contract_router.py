@@ -12,10 +12,12 @@ from sqlalchemy.orm import Session
 from app.core.dependencies import get_db
 from app.models.contract import Contract
 
+
 router = APIRouter(
     prefix="/contracts",
     tags=["Contracts"]
 )
+
 
 UPLOAD_DIR = "../contracts"
 
@@ -23,9 +25,15 @@ UPLOAD_DIR = "../contracts"
 @router.post("/upload")
 def upload_contract(
     vendor_id: int = Form(...),
+    version: int = Form(...),
     file: UploadFile = File(...),
     db: Session = Depends(get_db)
 ):
+
+    if version < 1:
+        return {
+            "message": "Contract version must be 1 or greater"
+        }
 
     os.makedirs(
         UPLOAD_DIR,
@@ -50,7 +58,8 @@ def upload_contract(
     contract = Contract(
         vendor_id=vendor_id,
         file_name=file.filename,
-        file_path=file_path
+        file_path=file_path,
+        version=version
     )
 
     db.add(contract)
@@ -59,7 +68,9 @@ def upload_contract(
 
     return {
         "message": "Contract uploaded successfully",
-        "contract_id": contract.contract_id
+        "contract_id": contract.contract_id,
+        "vendor_id": contract.vendor_id,
+        "version": contract.version
     }
 
 
@@ -67,6 +78,7 @@ def upload_contract(
 def get_contracts(
     db: Session = Depends(get_db)
 ):
+
     return db.query(
         Contract
     ).all()

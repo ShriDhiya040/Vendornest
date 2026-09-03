@@ -2,12 +2,14 @@ import google.generativeai as genai
 
 from app.core.config import GEMINI_API_KEY
 
+
 genai.configure(
     api_key=GEMINI_API_KEY
 )
 
+
 model = genai.GenerativeModel(
-    "gemini-flash-latest"
+    "gemini-3.5-flash-lite"
 )
 
 

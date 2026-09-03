@@ -7,6 +7,7 @@ from app.api.gemini_router import router as gemini_router
 from app.api.search_router import router as search_router
 from app.api.rag_router import router as rag_router
 from app.api.groq_router import router as groq_router
+from app.api.kpi_router import router as kpi_router 
 
 app = FastAPI(
     title="VendorNest API",
@@ -32,6 +33,8 @@ app.include_router(gemini_router)
 app.include_router(search_router)
 app.include_router(rag_router)
 app.include_router(groq_router)
+app.include_router(kpi_router)
+
 
 @app.get("/")
 def home():

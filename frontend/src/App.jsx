@@ -7,6 +7,7 @@ import VendorList from "./pages/VendorList";
 import VendorForm from "./pages/VendorForm";
 import ContractUpload from "./pages/ContractUpload";
 import ContractList from "./pages/ContractList";
+import KPIList from "./pages/KPIList";
 
 function App() {
   return (
@@ -39,6 +40,11 @@ function App() {
         <Route
           path="/contracts"
           element={<ContractList />}
+        />
+
+        <Route
+          path="/kpis"
+          element={<KPIList />}
         />
 
       </Routes>

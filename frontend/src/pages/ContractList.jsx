@@ -104,6 +104,10 @@ function ContractList() {
               </TableCell>
 
               <TableCell>
+                Version
+              </TableCell>
+
+              <TableCell>
                 Upload Date
               </TableCell>
 
@@ -141,6 +145,12 @@ function ContractList() {
                   <TableCell>
                     {
                       contract.file_name
+                    }
+                  </TableCell>
+
+                  <TableCell>
+                    {
+                      contract.version
                     }
                   </TableCell>
 

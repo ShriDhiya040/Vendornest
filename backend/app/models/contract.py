@@ -30,6 +30,10 @@ class Contract(Base):
         String(500)
     )
 
+    version: Mapped[int] = mapped_column(
+        default=1
+    )
+
     upload_date: Mapped[datetime] = mapped_column(
         DateTime,
         default=datetime.utcnow

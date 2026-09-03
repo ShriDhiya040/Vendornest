@@ -52,6 +52,14 @@ function Navbar() {
           CONTRACTS
         </Button>
 
+        <Button
+          color="inherit"
+          component={Link}
+          to="/kpis"
+        >
+          KPI PERFORMANCE
+        </Button>
+
       </Toolbar>
 
     </AppBar>

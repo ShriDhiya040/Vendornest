@@ -17,6 +17,8 @@ function ContractUpload() {
 
   const [vendorId, setVendorId] = useState("");
 
+  const [version, setVersion] = useState(1);
+
   const [file, setFile] = useState(null);
 
   useEffect(() => {
@@ -40,10 +42,10 @@ function ContractUpload() {
 
   const handleUpload = async () => {
 
-    if (!vendorId || !file) {
+    if (!vendorId || !file || !version) {
 
       alert(
-        "Select vendor and file"
+        "Select vendor, enter version, and select file"
       );
 
       return;
@@ -57,6 +59,11 @@ function ContractUpload() {
       formData.append(
         "vendor_id",
         vendorId
+      );
+
+      formData.append(
+        "version",
+        version
       );
 
       formData.append(
@@ -81,6 +88,7 @@ function ContractUpload() {
       );
 
       setVendorId("");
+      setVersion(1);
       setFile(null);
 
     } catch (error) {
@@ -139,6 +147,20 @@ function ContractUpload() {
             )}
 
           </TextField>
+
+          <TextField
+            label="Contract Version"
+            type="number"
+            value={version}
+            onChange={(e) =>
+              setVersion(
+                e.target.value
+              )
+            }
+            inputProps={{
+              min: 1
+            }}
+          />
 
           <Button
             variant="outlined"

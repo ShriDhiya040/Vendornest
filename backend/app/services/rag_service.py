@@ -4,10 +4,11 @@ from app.core.config import GEMINI_API_KEY
 from app.services.embedding_service import generate_embedding
 from app.services.chroma_service import collection
 
+
 genai.configure(api_key=GEMINI_API_KEY)
 
 model = genai.GenerativeModel(
-    "gemini-flash-latest"
+    "gemini-3.5-flash-lite"
 )
 
 
@@ -25,16 +26,16 @@ def ask_contracts(question: str):
     )
 
     prompt = f"""
-    Answer the question using only the contract information below.
+Answer the question using only the contract information below.
 
-    CONTRACTS:
-    {context}
+CONTRACTS:
+{context}
 
-    QUESTION:
-    {question}
+QUESTION:
+{question}
 
-    ANSWER:
-    """
+ANSWER:
+"""
 
     response = model.generate_content(
         prompt
